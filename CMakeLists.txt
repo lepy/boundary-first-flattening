@@ -1,8 +1,9 @@
 cmake_minimum_required(VERSION 3.1.0)
 project(bff)
 
-option(BFF_BUILD_CLI  "Build BFF command line" ON)
-option(BFF_BUILD_GUI  "Build BFF GUI"          ON)
+option(BFF_BUILD_CLI    "Build BFF command line"    ON)
+option(BFF_BUILD_GUI    "Build BFF GUI"             ON)
+option(BFF_BUILD_PYTHON "Build BFF Python bindings" OFF)
 
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -85,4 +86,8 @@ if (BFF_BUILD_GUI)
 	add_executable(bff-viewer ${BFF_VIEWER_SOURCES})
 	target_include_directories(bff-viewer PUBLIC ${BFF_VIEWER_INCLUDE_DIRS})
 	target_link_libraries(bff-viewer bff glm nanogui ${NANOGUI_EXTRA_LIBS})
+endif()
+
+if (BFF_BUILD_PYTHON)
+	add_subdirectory(python)
 endif()
