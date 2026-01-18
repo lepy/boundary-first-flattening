@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include "bff/project/Bff.h"
 
 namespace bff {

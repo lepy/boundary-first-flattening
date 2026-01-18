@@ -1,0 +1,39 @@
+[build-system]
+requires = ["scikit-build-core>=0.5", "pybind11>=2.10"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "bff"
+version = "1.0.0"
+description = "Boundary First Flattening - Conformal mesh parameterization"
+readme = "README_PYTHON.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+dependencies = ["numpy>=1.20"]
+authors = [
+    {name = "Rohan Sawhney"},
+    {name = "Keenan Crane"},
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+keywords = ["mesh", "parameterization", "conformal", "flattening", "uv", "geometry"]
+
+[project.urls]
+Homepage = "https://github.com/GeometryCollective/boundary-first-flattening"
+
+[tool.scikit-build]
+cmake.build-type = "Release"
+cmake.args = ["-DBFF_BUILD_CLI=OFF", "-DBFF_BUILD_GUI=OFF", "-DBFF_BUILD_PYTHON=ON", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"]
+wheel.packages = ["python/bff"]
+wheel.install-dir = "bff"
+minimum-version = "build-system.requires"
+
+[tool.scikit-build.cmake.define]
+BFF_BUILD_CLI = "OFF"
+BFF_BUILD_GUI = "OFF"
+BFF_BUILD_PYTHON = "ON"

@@ -147,14 +147,16 @@ py::dict flatten_impl(
     }
 
     // Process and flatten each mesh component
-    std::vector<bool> isSurfaceClosedVec(model.size(), false);
+    std::vector<uint8_t> isSurfaceClosedVec(model.size(), 0);
     std::vector<std::vector<int>> coneIndices(model.size());
 
     for (int i = 0; i < model.size(); i++) {
         Mesh& mesh = model[i];
 
         // Prepare mesh (hole filling, generators)
-        prepareMesh(mesh, isSurfaceClosedVec[i]);
+        bool isClosed = false;
+        prepareMesh(mesh, isClosed);
+        isSurfaceClosedVec[i] = isClosed ? 1 : 0;
 
         // Determine number of cones
         int nConesForMesh = n_cones;
@@ -211,7 +213,7 @@ py::dict flatten_impl(
 
     // Extract UVs
     result["uvs"] = extractVertexUVs(model, nInputVertices);
-    result["is_closed"] = isSurfaceClosedVec.size() > 0 ? isSurfaceClosedVec[0] : false;
+    result["is_closed"] = isSurfaceClosedVec.size() > 0 ? (isSurfaceClosedVec[0] != 0) : false;
 
     // Flatten cone indices from all components
     std::vector<int> allConeIndices;

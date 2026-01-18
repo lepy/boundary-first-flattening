@@ -2,6 +2,7 @@
 
 #include <fstream>
 #include <sstream>
+#include <cstdint>
 #include "bff/mesh/PolygonSoup.h"
 #include "bff/mesh/MeshData.h"
 

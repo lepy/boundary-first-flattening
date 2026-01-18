@@ -2,6 +2,7 @@
 #include "bff/project/BinPacking.h"
 #include <unordered_set>
 #include <queue>
+#include <cstdint>
 #ifdef USE_USD
 	#include <pxr/usd/usd/prim.h>
 	#include <pxr/usd/usd/stage.h>

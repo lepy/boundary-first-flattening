@@ -1,12 +1,17 @@
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.15)
 project(bff_python)
 
 # Find Python
 find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
 
-# Use pybind11 from deps/nanogui/ext/pybind11
-set(PYBIND11_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../deps/nanogui/ext/pybind11")
-add_subdirectory(${PYBIND11_DIR} pybind11)
+# Fetch modern pybind11
+include(FetchContent)
+FetchContent_Declare(
+    pybind11
+    GIT_REPOSITORY https://github.com/pybind/pybind11.git
+    GIT_TAG v2.11.1
+)
+FetchContent_MakeAvailable(pybind11)
 
 # Python module sources
 set(BFF_PYTHON_SOURCES
@@ -28,4 +33,5 @@ set_target_properties(bff_core PROPERTIES
 )
 
 # Installation for scikit-build-core
-install(TARGETS bff_core LIBRARY DESTINATION bff COMPONENT python)
+install(TARGETS bff_core LIBRARY DESTINATION .)
+install(FILES bff/__init__.py DESTINATION .)
