@@ -12,10 +12,24 @@ Example
 >>> result = bff.flatten(vertices, faces)
 >>> print(result['uvs'].shape)
 (3, 2)
+
+Pure Python (no C++ dependency):
+>>> from bff.pure_python import flatten as flatten_py
+>>> result = flatten_py(vertices, faces, method='lscm')
 """
 
-from .bff_core import flatten as _flatten_core
-from .bff_core import flatten_with_cones as _flatten_with_cones_core
+try:
+    from .bff_core import flatten as _flatten_core
+    from .bff_core import flatten_with_cones as _flatten_with_cones_core
+    HAS_CPP_BACKEND = True
+except ImportError:
+    HAS_CPP_BACKEND = False
+    _flatten_core = None
+    _flatten_with_cones_core = None
+
+# Pure Python implementation (always available)
+from .pure_python import flatten as flatten_py
+from .pure_python import flatten_to_disk as flatten_to_disk_py
 
 import numpy as np
 
@@ -85,6 +99,16 @@ def flatten(vertices, faces, n_cones=0, flatten_to_disk=False, map_to_sphere=Fal
     # Ensure contiguous arrays
     vertices = np.ascontiguousarray(vertices)
     faces = np.ascontiguousarray(faces)
+
+    # Use C++ backend if available, otherwise fall back to pure Python
+    if not HAS_CPP_BACKEND:
+        if map_to_sphere:
+            return {'uvs': None, 'status': 'map_to_sphere requires C++ backend', 'is_closed': True}
+        if n_cones > 0:
+            return {'uvs': None, 'status': 'n_cones requires C++ backend', 'is_closed': True}
+        if flatten_to_disk:
+            return flatten_to_disk_py(vertices, faces)
+        return flatten_py(vertices, faces, method='lscm')
 
     result = _flatten_core(vertices, faces, n_cones, flatten_to_disk, map_to_sphere)
 
@@ -170,6 +194,9 @@ def flatten_with_cones(vertices, faces, cone_angles):
     vertices = np.ascontiguousarray(vertices)
     faces = np.ascontiguousarray(faces)
     cone_angles = np.ascontiguousarray(cone_angles)
+
+    if not HAS_CPP_BACKEND:
+        return {'uvs': None, 'status': 'flatten_with_cones requires C++ backend', 'is_closed': False}
 
     result = _flatten_with_cones_core(vertices, faces, cone_angles)
 

@@ -9,7 +9,7 @@ description = "Boundary First Flattening - Conformal mesh parameterization"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.8"
-dependencies = ["numpy>=1.20"]
+dependencies = ["numpy>=1.20", "scipy>=1.7"]
 authors = [
     {name = "Rohan Sawhney", email = "rohansawhney@gmail.com"},
     {name = "Keenan Crane", email = "keenan@cs.cmu.edu"},
